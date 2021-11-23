@@ -39,12 +39,21 @@ SRC	=	lib/my/my_compute_power_rec.c	\
 		lib/my/my_strupcase.c		\
 		lib/my/my_swap.c
 
+PROG	=	opener.c	\
+		reader.c	\
+		writer.c
+
+MAIN	=	bsq
+
 OBJ	=	$(SRC:.c=.o)
+
+$(MAIN): $(LIB)
+	gcc $(PROG) -L./lib -lmy
 
 $(LIB):	$(OBJ)
 	ar rc ./lib/$(LIB) $(OBJ)
 
-all: $(LIB)
+all: $(MAIN)
 
 clean:
 	rm -f *~
