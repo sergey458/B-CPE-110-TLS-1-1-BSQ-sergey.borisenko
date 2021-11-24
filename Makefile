@@ -42,14 +42,15 @@ SRC	=	lib/my/my_compute_power_rec.c	\
 PROG	=	opener.c	\
 		reader.c	\
 		writer.c	\
-		display_x.c
+		display_x.c	\
+		make_array.c
 
 MAIN	=	bsq
 
 OBJ	=	$(SRC:.c=.o)
 
 $(MAIN): $(LIB)
-	gcc $(PROG) -L./lib -lmy
+	gcc -o $(MAIN) $(PROG) -L./lib -lmy
 
 $(LIB):	$(OBJ)
 	ar rc ./lib/$(LIB) $(OBJ)
