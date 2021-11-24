@@ -9,15 +9,14 @@
 #include "include/bsq.h"
 #include <stdio.h>
 
-void fs_cat_500_bytes(char const *filepath)
+void fs_cat_500_bytes(char const *filepath, int x)
 {
     int fd = fs_open_file(filepath);
-    char *buffer = "salut";
-    int size = my_strlen(buffer);
-    char buf[6806];
+    char buf[x];
+    int bw;
 
-    fs_understand_return_of_read(fd, buf, 6806);
-    int bw = write(1, buffer, my_strlen(buffer));
+    fs_understand_return_of_read(fd, buf, x);
+    bw = write(1, buf, x);
     if (bw == - 1) {
         my_putstr("write failed\n");
     }
@@ -25,10 +24,4 @@ void fs_cat_500_bytes(char const *filepath)
         my_putstr("write has nothing more to write\n");
     }
     close(fd);
-}
-
-int main(void)
-{
-    fs_cat_500_bytes("map/map1.txt");
-    return 0;
 }

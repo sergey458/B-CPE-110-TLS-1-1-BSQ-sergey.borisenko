@@ -41,7 +41,8 @@ SRC	=	lib/my/my_compute_power_rec.c	\
 
 PROG	=	opener.c	\
 		reader.c	\
-		writer.c
+		writer.c	\
+		display_x.c
 
 MAIN	=	bsq
 
