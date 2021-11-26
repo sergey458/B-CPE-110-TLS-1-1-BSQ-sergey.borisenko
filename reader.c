@@ -14,7 +14,7 @@ int *fs_understand_return_of_read(int fd, char *buffer, int size)
 {
     int br = read(fd, buffer, size);
     int i = 0;
-    int lds = 0;
+    int lds = 1;
     int c = 0;
     int *lc;
 
@@ -24,7 +24,8 @@ int *fs_understand_return_of_read(int fd, char *buffer, int size)
             lds++;
         i++;
     }
-    c = i / lds - 1;
+    i = i - (lds - 1);
+    c = i / lds;
     lc[0] = lds;
     lc[1] = c;
     return lc;

@@ -18,12 +18,9 @@ char *my_revstr(char *str)
 {
     int n;
     int j = 0;
-    int k = 0;
-    int compteur;
-    int compteur2;
+    int compteur = func(str);
+    int compteur2 = func(str);
 
-    compteur = func(str);
-    compteur2 = func(str);
     while (j != compteur) {
         n = str[j + 1];
         str[j + 1] = str[j];
@@ -34,7 +31,5 @@ char *my_revstr(char *str)
             compteur2 = compteur2 - 1;
         }
     }
-    while (k != compteur + 1)
-        k =  k + 1;
     return (str);
 }
