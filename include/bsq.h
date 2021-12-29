@@ -13,5 +13,5 @@ int *fs_understand_return_of_read(int fd, char *buffer, int size);
 void fs_cat_500_bytes(char const *filepath, int x);
 int fs_print_first_line(char const *filepath);
 char **make_array(int *lc, char *buffer);
-int solution(char **toodi, int *lc);
+int *solution(char **toodi, int *lc);
 #endif
