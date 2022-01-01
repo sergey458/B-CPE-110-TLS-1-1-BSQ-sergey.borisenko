@@ -9,18 +9,22 @@
 
 char  **make_array(int *lc, char *buffer)
 {
-    int k = 0;
     int i = 0;
-    char **toodi = malloc(sizeof(char *) * (lc[0] + 1));
+    int j = 0;
+    int k = 0;
+    char **toodi = malloc(sizeof(char *) * (lc[0]));
 
-    for (int l = 0; l < lc[0]; l++) {
-        toodi[l] = malloc(sizeof(char) * (lc[1] + 1));
-        for (int j = 0; j < lc[1]; j++) {
-            toodi[l][j] = buffer[k];
+    while(i < lc[0]) {
+        toodi[i] = malloc(sizeof(char) * (lc[1]));
+        while(j < lc[1]) {
+            if (buffer[k] == 'o' || buffer[k] == '.') {
+                toodi[i][j] = buffer[k];
+                j++;
+            }
             k++;
         }
-        k++;
-        toodi[l][lc[1]] = '\0';
+        j = 0;
+        i++;
     }
     return toodi;
 }

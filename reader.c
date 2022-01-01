@@ -13,20 +13,23 @@
 int *fs_understand_return_of_read(int fd, char *buffer, int size)
 {
     int br = read(fd, buffer, size);
-    int i = 0;
-    int lds = 0;
-    int c = 0;
+    int sum = 0;
+    int backtoo = 0;
     int *lc;
+    int first = 0;
+    int chiffres = 0;
 
     lc = malloc(sizeof(int) * 2);
-    while (i < size) {
-        if (buffer[i] == '\n')
-            lds++;
-        i++;
+    while (sum < size) {
+        if (buffer[sum] == '\n')
+            backtoo++;
+        if (buffer[sum] == '\n')
+            first = 1;
+        if (first == 0)
+            chiffres++;
+        sum++;
     }
-    i = i - (lds - 1);
-    c = i / lds;
-    lc[0] = lds;
-    lc[1] = c;
+    lc[0] = backtoo - 1;
+    lc[1] = (sum - (chiffres + 1) - lc[0]) / lc[0];
     return lc;
 }

@@ -66,7 +66,7 @@ int annomalie(char **toodi, int *lc, int i, int j)
 
 int *solution(char **toodi, int *lc)
 {
-    int i = 1;
+    int i = 0;
     int j = 0;
     int side_xy[3] = {0, 0, 0};
     int *side_xy2 = malloc(sizeof(int) * 3);
