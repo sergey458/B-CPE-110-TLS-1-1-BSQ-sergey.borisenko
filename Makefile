@@ -44,7 +44,8 @@ PROG	=	opener.c	\
 		writer.c	\
 		display_x.c	\
 		make_array.c	\
-		solution.c
+		solution.c	\
+		solution2.c
 
 MAIN	=	bsq
 

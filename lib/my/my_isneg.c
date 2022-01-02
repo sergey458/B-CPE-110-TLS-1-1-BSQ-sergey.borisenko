@@ -9,10 +9,8 @@ int my_isneg(int nb)
     int a = 80;
     int b = 78;
 
-    if (nb >= 0) {
+    if (nb >= 0)
         return (a);
-    }
-    else {
+    else
         return (b);
-    }
 }

@@ -6,6 +6,7 @@
 */
 #include <stdio.h>
 #include "include/my.h"
+#include "include/bsq.h"
 #include <stdlib.h>
 
 int lower(int i, int j)
@@ -30,28 +31,26 @@ int upper(int i, int j)
 
 int find_square(char **toodi, int *lc, int i, int j)
 {
-    int end = 0;
     int side_xy = lower(lc[0] - i, lc[1] - j);
-    int re_j = j;
-    int re_i = i;
+    int r_ij_end[3] = {i, j, 0};
 
-    while (end == 0) {
-        end = 1;
+    while (r_ij_end[2] == 0) {
+        r_ij_end[2] = 1;
         while (i < lc[0]) {
             while (j < lc[1]) {
                 if (toodi[i][j] == 'o') {
                     lc[0] = upper(i, j);
                     lc[1] = upper(i, j);
-                    side_xy = lower(lc[0] - re_i, lc[1] - re_j);
-                    end = 0;
+                    side_xy = lower(lc[0] - r_ij_end[0], lc[1] - r_ij_end[1]);
+                    r_ij_end[2] = 0;
                 }
                 j++;
             }
-            j = re_j;
+            j = r_ij_end[1];
             i++;
         }
-        i = re_i;
-        j = re_j;
+        i = r_ij_end[0];
+        j = r_ij_end[1];
     }
     return side_xy;
 }
@@ -78,15 +77,8 @@ int *solution(char **toodi, int *lc)
             onoff = annomalie(toodi, lc, i, j);
             if (onoff == 1) {
                 side_xy[0] = find_square(toodi, lc, i, j);
-                side_xy[1] = i;
-                side_xy[2] = j;
-                if (side_xy2[0] < side_xy[0]) {
-                    side_xy2[0] = side_xy[0];
-                    side_xy2[1] = side_xy[1];
-                    side_xy2[2] = side_xy[2];
-                }
-                lc[0] = re_lc[0];
-                lc[1] = re_lc[1];
+                solution2(side_xy, i, j);
+                solution3(side_xy2, side_xy, lc, re_lc);
             }
             j++;
         }

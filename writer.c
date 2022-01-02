@@ -10,28 +10,38 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int display3(int *ij, int *ptr_side_xy, int booll)
+{
+    if (ij[0] < ptr_side_xy[1] + ptr_side_xy[0])
+        if (ij[1] < ptr_side_xy[2] + ptr_side_xy[0]) {
+            my_putchar(88);
+            booll = 1;
+        }
+    return booll;
+}
+
+void display2(char **toodi, int *ij, int *ptr_side_xy, int booll)
+{
+    booll = 0;
+    if (ij[0] >= ptr_side_xy[1] && ij[1] >= ptr_side_xy[2])
+        booll = display3(ij, ptr_side_xy, booll);
+    if (booll == 0)
+        my_putchar(toodi[ij[0]][ij[1]]);
+}
+
 void display(char **toodi, int *lc, int *ptr_side_xy)
 {
-    int i = 0;
-    int j = 0;
+    int ij[2] = {0, 0};
     int booll = 0;
 
-    while(i < lc[0]) {
-        while(j < lc[1]) {
-            booll = 0;
-            if (i >= ptr_side_xy[1] && j >= ptr_side_xy[2])
-                if (i < ptr_side_xy[1] + ptr_side_xy[0])
-                    if (j < ptr_side_xy[2] + ptr_side_xy[0]) {
-                        my_putchar(88);
-                        booll = 1;
-                    }
-            if (booll == 0)
-                my_putchar(toodi[i][j]);
-            j++;
+    while (ij[0] < lc[0]) {
+        while (ij[1] < lc[1]) {
+            display2(toodi, ij, ptr_side_xy, booll);
+            ij[1]++;
         }
         my_putchar(10);
-        j = 0;
-        i++;
+        ij[1] = 0;
+        ij[0]++;
     }
 }
 
@@ -48,13 +58,6 @@ void fs_cat_500_bytes(char const *filepath, int x)
     map = make_array(lc, buffer);
     ptr_side_xy = solution(map, lc);
     display(map, lc, ptr_side_xy);
-    //my_putstr("Le côté du plus grand carré est: ");
-    //my_put_nbr(ptr_side_xy[0]);
-    //my_putchar(10);
-    //my_putstr("Début du carré: i");
-    //my_put_nbr(ptr_side_xy[1]);
-    //my_putstr(" j");
-    //my_put_nbr(ptr_side_xy[2]);
     my_putchar(10);
     free(lc);
     free(map);
