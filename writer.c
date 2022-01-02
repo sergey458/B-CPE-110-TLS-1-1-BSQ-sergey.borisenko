@@ -19,14 +19,14 @@ void display(char **toodi, int *lc, int *ptr_side_xy)
     while(i < lc[0]) {
         while(j < lc[1]) {
             booll = 0;
-            if (i < ptr_side_xy[1] && j < ptr_side_xy[2])
-                if (i > ptr_side_xy[1] + ptr_side_xy[0])
-                    if (j > ptr_side_xy[2] + ptr_side_xy[0]) {
-                        my_putchar(toodi[i][j]);
+            if (i >= ptr_side_xy[1] && j >= ptr_side_xy[2])
+                if (i < ptr_side_xy[1] + ptr_side_xy[0])
+                    if (j < ptr_side_xy[2] + ptr_side_xy[0]) {
+                        my_putchar(88);
                         booll = 1;
                     }
             if (booll == 0)
-                my_putchar(88);
+                my_putchar(toodi[i][j]);
             j++;
         }
         my_putchar(10);
@@ -48,13 +48,13 @@ void fs_cat_500_bytes(char const *filepath, int x)
     map = make_array(lc, buffer);
     ptr_side_xy = solution(map, lc);
     display(map, lc, ptr_side_xy);
-    my_putstr("Le côté du plus grand carré est: ");
-    my_put_nbr(ptr_side_xy[0]);
-    my_putchar(10);
-    my_putstr("Début du carré: i");
-    my_put_nbr(ptr_side_xy[1]);
-    my_putstr(" j");
-    my_put_nbr(ptr_side_xy[2]);
+    //my_putstr("Le côté du plus grand carré est: ");
+    //my_put_nbr(ptr_side_xy[0]);
+    //my_putchar(10);
+    //my_putstr("Début du carré: i");
+    //my_put_nbr(ptr_side_xy[1]);
+    //my_putstr(" j");
+    //my_put_nbr(ptr_side_xy[2]);
     my_putchar(10);
     free(lc);
     free(map);
