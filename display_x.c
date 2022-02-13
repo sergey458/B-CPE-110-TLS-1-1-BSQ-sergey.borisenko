@@ -26,6 +26,9 @@ int fs_print_first_line(char const *filepath)
 
 int main(int ac, char **av)
 {
-    fs_print_first_line(av[1]);
-    return 0;
+    int exit = 0;
+
+    if (ac == 2)
+        fs_print_first_line(av[1]);
+    return exit;
 }
